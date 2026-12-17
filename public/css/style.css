@@ -1,0 +1,165 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color: #17233b;
+    background: #f4f7fb;
+    line-height: 1.6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+}
+
+h1,
+h2 {
+    line-height: 1.25;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+h2 {
+    margin-top: 1.75rem;
+    font-size: 1.25rem;
+}
+
+a {
+    color: #174ba0;
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+}
+
+form {
+    max-width: 36rem;
+    margin: 1rem 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+form label + br {
+    display: none;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input:not([type="hidden"]),
+select,
+textarea {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #78859a;
+    border-radius: 0.4rem;
+    background: #fff;
+    color: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    padding: 0.6rem 1rem;
+    border: 1px solid #184b9d;
+    border-radius: 0.4rem;
+    background: #184b9d;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #123a7a;
+}
+
+form[action="logout.php"] button {
+    background: #fff;
+    color: #184b9d;
+}
+
+form[action="logout.php"] button:hover {
+    background: #eaf1fc;
+}
+
+:focus-visible {
+    outline: 3px solid #2473d4;
+    outline-offset: 3px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th,
+td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #dbe3ee;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #e8eff9;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8fafd;
+}
+
+article,
+dl {
+    padding: 0.75rem 1rem;
+    border: 1px solid #dbe3ee;
+    border-radius: 0.5rem;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+article + article {
+    margin-top: 0.75rem;
+}
+
+article p {
+    margin: 0.5rem 0;
+}
+
+dt {
+    font-weight: 600;
+}
+
+dd {
+    margin: 0 0 0.5rem;
+}
+
+@media (max-width: 40rem) {
+    body {
+        padding: 1.25rem 1rem;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    th,
+    td {
+        min-width: 6rem;
+    }
+}

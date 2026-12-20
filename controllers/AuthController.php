@@ -112,6 +112,32 @@ class AuthController
         ];
     }
 
+    public static function logout()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: ../../index.php');
+            exit;
+        }
+
+        $_SESSION = [];
+
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+
+            setcookie(session_name(), '', time() - 3600,
+                $params['path'],
+                $params['domain'],
+                $params['secure'],
+                $params['httponly']
+            );
+        }
+
+        session_destroy();
+
+        header('Location: ../../index.php');
+        exit;
+    }
+
     private function redirectToDashboard()
     {
         if ($_SESSION['role'] === 'admin') {

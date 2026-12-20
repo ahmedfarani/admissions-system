@@ -82,7 +82,7 @@ $statusLabels = [
     </table>
 <?php endif; ?>
 
-<form method="post" action="logout.php">
+<form method="post" action="../views/auth/logout.php">
     <button type="submit">Sign out</button>
 </form>
 </body>

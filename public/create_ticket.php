@@ -14,7 +14,7 @@ if (($_SESSION['role'] ?? '') !== 'student') {
 
 require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../src/TicketRepository.php';
-require_once __DIR__ . '/../src/Logger.php';
+require_once __DIR__ . '/../core/Logger.php';
 
 if (!isset($_SESSION['create_ticket_token'])) {
     $_SESSION['create_ticket_token'] = bin2hex(random_bytes(32));

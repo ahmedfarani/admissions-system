@@ -37,7 +37,7 @@ if ($ticketId === null || $ticketId === false) {
 
 require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../src/TicketRepository.php';
-require_once __DIR__ . '/../src/Logger.php';
+require_once __DIR__ . '/../core/Logger.php';
 
 try {
     $database = new Database();

@@ -1,0 +1,116 @@
+<?php
+
+require_once __DIR__ . '/../core/Database.php';
+require_once __DIR__ . '/../core/Logger.php';
+require_once __DIR__ . '/../models/Ticket.php';
+require_once __DIR__ . '/../models/TicketReply.php';
+
+class TicketController
+{
+    private Ticket $ticket;
+    private TicketReply $ticketReply;
+    private Logger $logger;
+
+    public function __construct()
+    {
+        $database = new Database();
+        $conn = $database->getConnection();
+
+        $this->ticket = new Ticket($conn);
+        $this->ticketReply = new TicketReply($conn);
+        $this->logger = new Logger();
+    }
+
+    public function create()
+    {
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: ../../index.php');
+            exit;
+        }
+
+        if ($_SESSION['role'] !== 'student') {
+            http_response_code(403);
+            exit('Access denied.');
+        }
+
+        $subject = '';
+        $category = '';
+        $question = '';
+        $error = '';
+
+        $message = $_SESSION['ticket_creation_message'] ?? '';
+        unset($_SESSION['ticket_creation_message']);
+
+        if (!isset($_SESSION['create_ticket_token'])) {
+            $_SESSION['create_ticket_token'] = bin2hex(random_bytes(32));
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $token = $this->input('token');
+
+            if (!hash_equals($_SESSION['create_ticket_token'], $token)) {
+                http_response_code(403);
+                exit('Invalid form token.');
+            }
+
+            $subject = trim($this->input('subject'));
+            $category = $this->input('category');
+            $question = trim($this->input('question'));
+
+            if ($subject === '' || mb_strlen($subject) > 150) {
+                $error = 'Enter a subject of 1 to 150 characters.';
+
+            } elseif (!in_array($category, Ticket::CATEGORIES, true)) {
+                $error = 'Select a valid category.';
+
+            } elseif ($question === '' || strlen($question) > 65535) {
+                $error = 'Enter a valid question within 65,535 bytes.';
+
+            } else {
+                $studentId = $_SESSION['user_id'];
+
+                $ticketId = $this->ticket->create(
+                    $studentId,
+                    $subject,
+                    $category,
+                    $question
+                );
+
+                $message = "Ticket #$ticketId was created successfully.";
+
+                try {
+                    $this->logger->logOpened($ticketId, $studentId);
+                } catch (RuntimeException $e) {
+                    error_log($e->getMessage());
+                    $message = "Ticket #$ticketId was created, but logging failed.";
+                }
+
+                $_SESSION['ticket_creation_message'] = $message;
+                unset($_SESSION['create_ticket_token']);
+
+                header('Location: create_ticket.php', true, 303);
+                exit;
+            }
+        }
+
+        return [
+            'subject' => $subject,
+            'category' => $category,
+            'question' => $question,
+            'error' => $error,
+            'message' => $message
+        ];
+    }
+
+    private function input($name)
+    {
+        $value = $_POST[$name] ?? '';
+
+        if (is_string($value)) {
+            return $value;
+        }
+
+        return '';
+    }
+}

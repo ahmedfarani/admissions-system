@@ -59,7 +59,7 @@ $statusLabels = [
 <h1>Student Dashboard</h1>
 
 <p>Welcome, <?= htmlspecialchars($_SESSION['first_name'], ENT_QUOTES, 'UTF-8') ?>.</p>
-<p><a href="create_ticket.php">New Ticket</a></p>
+<a href="../views/tickets/create_ticket.php">New Ticket</a>
 <a href="../views/student/profile.php">My Profile</a>
 <h2>My Tickets</h2>
 

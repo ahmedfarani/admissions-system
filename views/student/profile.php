@@ -30,7 +30,7 @@ try {
     <title>Edit Profile</title>
 </head>
 <body>
-<p><a href="student_dashboard.php">Back to dashboard</a></p>
+<a href="dashboard.php">Back to dashboard</a>
 <h1>Edit Profile</h1>
 
 <?php if ($saved): ?>

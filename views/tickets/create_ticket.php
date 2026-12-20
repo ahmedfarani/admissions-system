@@ -79,6 +79,6 @@ $categoryLabels = [
     <button type="submit">Create Ticket</button>
 </form>
 
-<a href="../../public/student_dashboard.php">Back to dashboard</a>
+<a href="../student/dashboard.php">Back to dashboard</a>
 </body>
 </html>

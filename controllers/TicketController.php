@@ -103,6 +103,23 @@ class TicketController
         ];
     }
 
+    public function studentDashboard()
+    {
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: ../../index.php');
+            exit;
+        }
+
+        if ($_SESSION['role'] !== 'student') {
+            http_response_code(403);
+            exit('Access denied.');
+        }
+
+        $studentId = $_SESSION['user_id'];
+
+        return $this->ticket->getByStudentId($studentId);
+    }
+
     private function input($name)
     {
         $value = $_POST[$name] ?? '';

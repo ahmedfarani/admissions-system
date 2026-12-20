@@ -16,7 +16,7 @@ if ($role !== 'student' && $role !== 'admin') {
 
 $isAdmin = $role === 'admin';
 $userId = (int) $_SESSION['user_id'];
-$dashboard = $isAdmin ? 'admin_dashboard.php' : 'student_dashboard.php';
+$dashboard = $isAdmin ? 'admin_dashboard.php' : '../views/student/dashboard.php';
 $closeLogWarning = $_SESSION['close_log_warning'] ?? '';
 unset($_SESSION['close_log_warning']);
 

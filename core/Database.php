@@ -2,20 +2,18 @@
 
 class Database
 {
-    private $conn;
+    private mysqli $conn;
 
     public function __construct()
     {
         require __DIR__ . '/../config/config.php';
+        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
         $this->conn = new mysqli($host, $user, $password, $dbname);
-
-        if (!$this->conn) {
-            die("Connection failed: " . mysqli_connect_error());
-        }
+        $this->conn->set_charset('utf8mb4');
     }
 
-    public function getConnection()
+    public function getConnection(): mysqli
     {
         return $this->conn;
     }

@@ -70,6 +70,6 @@ try {
     </form>
 <?php endif; ?>
 
-<a href="../../public/index.php">Back to sign in</a>
+<p><a href="login.php">Back to sign in</a></p>
 </body>
 </html>

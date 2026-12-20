@@ -8,7 +8,7 @@ function extracted(): void
     session_start();
 
     if (!isset($_SESSION['user_id'])) {
-        header('Location: index.php');
+        header('Location: ../index.php');
         exit;
     }
 
@@ -17,7 +17,7 @@ function extracted(): void
         exit('This page is for students only.');
     }
 
-    require_once __DIR__ . '/../src/Database.php';
+    require_once __DIR__ . '/../core/Database.php';
     require_once __DIR__ . '/../src/TicketRepository.php';
 }
 

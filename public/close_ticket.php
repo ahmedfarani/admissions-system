@@ -3,7 +3,7 @@
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit;
 }
 
@@ -35,7 +35,7 @@ if ($ticketId === null || $ticketId === false) {
     exit('Invalid ticket ID.');
 }
 
-require_once __DIR__ . '/../src/Database.php';
+require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../src/TicketRepository.php';
 require_once __DIR__ . '/../src/Logger.php';
 

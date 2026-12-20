@@ -3,7 +3,7 @@
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit;
 }
 
@@ -20,7 +20,7 @@ $dashboard = $isAdmin ? 'admin_dashboard.php' : 'student_dashboard.php';
 $closeLogWarning = $_SESSION['close_log_warning'] ?? '';
 unset($_SESSION['close_log_warning']);
 
-require_once __DIR__ . '/../src/Database.php';
+require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../src/TicketRepository.php';
 require_once __DIR__ . '/../src/TicketReplyRepository.php';
 

@@ -71,6 +71,61 @@ class AuthController
         ];
     }
 
+    public function login()
+    {
+        $email = '';
+        $error = '';
+
+        if (isset($_SESSION['user_id'])) {
+            $this->redirectToDashboard();
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $email = trim($this->input('email'));
+            $password = $this->input('password');
+
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
+                $error = 'Enter a valid email and password.';
+            } else {
+                $user = $this->user->findByEmail($email);
+
+                if ($user && password_verify($password, $user['password_hash'])) {
+
+                    session_regenerate_id(true);
+
+                    $_SESSION['user_id'] = $user['id'];
+                    $_SESSION['first_name'] = $user['first_name'];
+                    $_SESSION['role'] = $user['role'];
+
+                    $this->redirectToDashboard();
+
+                } else {
+                    $error = 'Incorrect email or password.';
+                }
+            }
+        }
+
+        return [
+            'email' => $email,
+            'error' => $error
+        ];
+    }
+
+    private function redirectToDashboard()
+    {
+        if ($_SESSION['role'] === 'admin') {
+            header('Location: ../../public/admin_dashboard.php');
+        } elseif ($_SESSION['role'] === 'student') {
+            header('Location: ../../public/student_dashboard.php');
+        } else {
+            http_response_code(403);
+            exit('Access denied.');
+        }
+
+        exit;
+    }
+
     private function input($name)
     {
         $value = $_POST[$name] ?? '';

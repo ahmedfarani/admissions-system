@@ -3,7 +3,7 @@
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit;
 }
 
@@ -12,7 +12,7 @@ if (($_SESSION['role'] ?? '') !== 'admin') {
     exit('This page is for Admissions staff only.');
 }
 
-require_once __DIR__ . '/../src/Database.php';
+require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../src/TicketRepository.php';
 
 $tickets = [];

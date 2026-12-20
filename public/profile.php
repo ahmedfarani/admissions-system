@@ -3,7 +3,7 @@
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit;
 }
 
@@ -12,7 +12,7 @@ if (($_SESSION['role'] ?? '') !== 'student') {
     exit('This page is for students only.');
 }
 
-require_once __DIR__ . '/../src/Database.php';
+require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../src/UserRepository.php';
 
 $userId = (int) $_SESSION['user_id'];

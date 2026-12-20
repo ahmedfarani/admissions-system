@@ -60,7 +60,7 @@ $statusLabels = [
 
 <p>Welcome, <?= htmlspecialchars($_SESSION['first_name'], ENT_QUOTES, 'UTF-8') ?>.</p>
 <p><a href="create_ticket.php">New Ticket</a></p>
-<p><a href="profile.php">My Profile</a></p>
+<a href="../views/student/profile.php">My Profile</a>
 <h2>My Tickets</h2>
 
 <?php if ($ticketLoadError !== ''): ?>

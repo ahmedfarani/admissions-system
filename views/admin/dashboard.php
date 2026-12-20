@@ -39,7 +39,7 @@ $statusLabels = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../public/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
     <title>Admissions Dashboard</title>
 </head>
 <body>
@@ -82,7 +82,7 @@ $statusLabels = [
             <?php $studentName = $ticket['first_name'] . ' ' . $ticket['last_name']; ?>
             <tr>
                 <td>
-                    <a href="../../public/ticket.php?id=<?= (int)$ticket['id'] ?>">
+                    <a href="../tickets/ticket.php?id=<?= (int)$ticket['id'] ?>">
                         #<?= (int)$ticket['id'] ?>
                     </a>
                 </td>

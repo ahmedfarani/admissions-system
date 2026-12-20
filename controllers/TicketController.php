@@ -146,6 +146,148 @@ class TicketController
         ];
     }
 
+    public function show()
+    {
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: ../../index.php');
+            exit;
+        }
+
+        $userId = $_SESSION['user_id'];
+        $role = $_SESSION['role'];
+
+        if (!in_array($role, ['student', 'admin'], true)) {
+            http_response_code(403);
+            exit('Access denied.');
+        }
+
+        $ticketId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+        if (!$ticketId || $ticketId < 1) {
+            http_response_code(400);
+            exit('Invalid ticket ID.');
+        }
+
+        $ticket = $this->ticket->getById($ticketId, $userId, $role);
+
+        if (!$ticket) {
+            http_response_code(404);
+            exit('Ticket not found.');
+        }
+
+        $replyError = '';
+        $replyMessage = '';
+
+        if (!isset($_SESSION['reply_token'])) {
+            $_SESSION['reply_token'] = bin2hex(random_bytes(32));
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $token = $this->input('reply_token');
+
+            if (!hash_equals($_SESSION['reply_token'], $token)) {
+                http_response_code(403);
+                exit('Invalid form token.');
+            }
+
+            $action = $this->input('action');
+            $replyMessage = trim($this->input('message'));
+
+            if ($ticket['status'] === 'closed') {
+                $replyError = 'This ticket is already closed.';
+
+            } elseif ($action === 'close') {
+                $this->closeTicket($ticketId, $userId, $role);
+
+            } elseif ($action === 'reply' || $action === 'reply_close') {
+
+                if ($replyMessage === '') {
+                    $replyError = 'Enter your reply.';
+
+                } elseif (mb_strlen($replyMessage) > 2000) {
+                    $replyError = 'Reply must not exceed 2000 characters.';
+
+                } else {
+                    $close = $action === 'reply_close';
+
+                    if ($close && $role !== 'admin') {
+                        http_response_code(403);
+                        exit('Access denied.');
+                    }
+
+                    $saved = $this->ticketReply->addReply(
+                        $ticketId,
+                        $userId,
+                        $replyMessage,
+                        $role,
+                        $close
+                    );
+
+                    if ($saved) {
+
+                        if ($close) {
+                            $this->logClosure($ticketId, $userId);
+                        }
+
+                        header('Location: ticket.php?id=' . $ticketId, true, 303);
+                        exit;
+                    }
+
+                    $replyError = 'This ticket no longer accepts replies.';
+                }
+
+            } else {
+                $replyError = 'Invalid action.';
+            }
+        }
+
+        $replies = $this->ticketReply->getByTicketId($ticketId);
+
+        $warning = $_SESSION['log_warning'] ?? '';
+        unset($_SESSION['log_warning']);
+
+        return [
+            'ticket' => $ticket,
+            'ticketId' => $ticketId,
+            'replies' => $replies,
+            'replyError' => $replyError,
+            'replyMessage' => $replyMessage,
+            'isAdmin' => $role === 'admin',
+            'warning' => $warning
+        ];
+    }
+
+    private function closeTicket($ticketId, $userId, $role)
+    {
+        if ($role !== 'admin') {
+            http_response_code(403);
+            exit('Access denied.');
+        }
+
+        $closed = $this->ticket->close($ticketId);
+
+        if ($closed) {
+            $this->logClosure($ticketId, $userId);
+        }
+
+        header('Location: ticket.php?id=' . $ticketId, true, 303);
+        exit;
+    }
+
+    private function logClosure($ticketId, $userId)
+    {
+        try {
+            $this->logger->logClosed($ticketId, $userId);
+
+        } catch (RuntimeException $e) {
+            error_log($e->getMessage());
+
+            $_SESSION['log_warning'] =
+                'Ticket closed successfully, but logging failed.';
+        }
+    }
+
     private function input($name)
     {
         $value = $_POST[$name] ?? '';

@@ -35,7 +35,7 @@ $statusLabels = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../public/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
     <title>Student Dashboard</title>
 </head>
 <body>
@@ -65,7 +65,7 @@ $statusLabels = [
         <?php foreach ($tickets as $ticket): ?>
             <tr>
                 <td>
-                    <a href="../../public/ticket.php?id=<?= (int)$ticket['id'] ?>">
+                    <a href="../tickets/ticket.php?id=<?= (int)$ticket['id'] ?>">
                         #<?= (int)$ticket['id'] ?>
                     </a>
                 </td>

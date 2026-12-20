@@ -37,8 +37,11 @@ class TicketReply
         return $replies;
     }
 
-    public function addReply($ticketId, $authorId, $message, $role)
+    public function addReply($ticketId, $authorId, $message, $role, $close = false)
     {
+        if ($close && $role !== 'admin') {
+            return false;
+        }
         $this->conn->begin_transaction();
 
         try {
@@ -62,7 +65,15 @@ class TicketReply
 
             $stmt->close();
 
-            if ($role === 'admin' && $ticket['status'] === 'open') {
+            if ($close) {
+
+                if (!$this->ticket->close($ticketId)) {
+                    $this->conn->rollback();
+                    return false;
+                }
+
+            } elseif ($role === 'admin' && $ticket['status'] === 'open') {
+
                 $this->ticket->markInProgress($ticketId);
             }
 

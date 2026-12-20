@@ -141,9 +141,11 @@ class AuthController
     private function redirectToDashboard()
     {
         if ($_SESSION['role'] === 'admin') {
-            header('Location: ../../public/admin_dashboard.php');
+            header('Location: ../admin/dashboard.php');
+
         } elseif ($_SESSION['role'] === 'student') {
             header('Location: ../student/dashboard.php');
+
         } else {
             http_response_code(403);
             exit('Access denied.');

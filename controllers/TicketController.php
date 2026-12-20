@@ -120,6 +120,32 @@ class TicketController
         return $this->ticket->getByStudentId($studentId);
     }
 
+    public function adminDashboard()
+    {
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: ../../index.php');
+            exit;
+        }
+
+        if ($_SESSION['role'] !== 'admin') {
+            http_response_code(403);
+            exit('Access denied.');
+        }
+
+        $category = $_GET['category'] ?? '';
+
+        if (!in_array($category, Ticket::CATEGORIES, true)) {
+            $category = '';
+        }
+
+        $tickets = $this->ticket->getAll($category);
+
+        return [
+            'tickets' => $tickets,
+            'category' => $category
+        ];
+    }
+
     private function input($name)
     {
         $value = $_POST[$name] ?? '';

@@ -1,9 +1,31 @@
+<?php
+
+require_once __DIR__ . '/../../controllers/AuthController.php';
+
+try {
+    $authController = new AuthController();
+    $result = $authController->register();
+
+    $firstName = $result['firstName'];
+    $lastName = $result['lastName'];
+    $email = $result['email'];
+    $error = $result['error'];
+    $registered = $result['registered'];
+
+} catch (mysqli_sql_exception $e) {
+    error_log($e->getMessage());
+    http_response_code(500);
+    exit('Database connection failed.');
+}
+
+?>
+
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../../public/css/style.css">
     <title>Student Registration</title>
 </head>
 <body>
@@ -48,6 +70,6 @@
     </form>
 <?php endif; ?>
 
-<p><a href="index.php">Back to sign in</a></p>
+<a href="../../public/index.php">Back to sign in</a>
 </body>
 </html>

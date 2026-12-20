@@ -2,7 +2,7 @@
 
 session_start();
 
-require_once __DIR__ . '/../src/Database.php';
+require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../src/UserRepository.php';
 
 if (isset($_SESSION['user_id']) && ($_SESSION['role'] ?? '') === 'student') {
@@ -96,7 +96,7 @@ if (!isset($_SESSION['user_id']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit">Sign in</button>
     </form>
 
-    <p><a href="register.php">Create a student account</a></p>
+    <a href="../views/auth/register.php">Create a student account</a>
 <?php endif; ?>
 </body>
 </html>

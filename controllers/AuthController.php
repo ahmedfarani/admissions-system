@@ -62,7 +62,13 @@ class AuthController
             }
         }
 
-        require __DIR__ . '/../views/auth/register.php';
+        return [
+            'firstName' => $firstName,
+            'lastName' => $lastName,
+            'email' => $email,
+            'error' => $error,
+            'registered' => $registered
+        ];
     }
 
     private function input($name)

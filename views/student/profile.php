@@ -34,11 +34,11 @@ try {
 <h1>Edit Profile</h1>
 
 <?php if ($saved): ?>
-    <p>Your profile was updated successfully.</p>
+    <p class="notice">Your profile was updated successfully.</p>
 <?php endif; ?>
 
 <?php if ($error !== ''): ?>
-    <p><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>
 
 <form method="post">

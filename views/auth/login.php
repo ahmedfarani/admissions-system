@@ -27,15 +27,16 @@ try {
     <link rel="stylesheet" href="../../assets/css/style.css">
     <title>Admissions Inquiry System</title>
 </head>
-<body>
+<body class="auth">
 <h1>Admissions Inquiry System</h1>
 <h2>Sign in</h2>
 
 <?php if ($error !== ''): ?>
-<p><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+<p class="error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>
 
 <form method="post">
+        <input type="hidden" name="form_token" value="<?= Controller::formToken() ?>">
     <p>
         <label for="email">Email address</label>
         <input type="email" id="email" name="email" maxlength="100"

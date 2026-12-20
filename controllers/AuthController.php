@@ -1,9 +1,10 @@
 <?php
 
+require_once __DIR__ . '/Controller.php';
 require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../models/User.php';
 
-class AuthController
+class AuthController extends Controller
 {
     private User $user;
 
@@ -15,6 +16,10 @@ class AuthController
 
     public function register()
     {
+        if (isset($_SESSION['user_id'])) {
+            $this->redirectToDashboard();
+        }
+
         $firstName = '';
         $lastName = '';
         $email = '';
@@ -22,6 +27,7 @@ class AuthController
         $registered = false;
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            self::checkFormToken();
 
             $firstName = trim($this->input('first_name'));
             $lastName = trim($this->input('last_name'));
@@ -81,6 +87,7 @@ class AuthController
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            self::checkFormToken();
 
             $email = trim($this->input('email'));
             $password = $this->input('password');
@@ -93,6 +100,7 @@ class AuthController
                 if ($user && password_verify($password, $user['password_hash'])) {
 
                     session_regenerate_id(true);
+                    unset($_SESSION['form_token']);
 
                     $_SESSION['user_id'] = $user['id'];
                     $_SESSION['first_name'] = $user['first_name'];
@@ -119,6 +127,7 @@ class AuthController
             exit;
         }
 
+        self::checkFormToken();
         $_SESSION = [];
 
         if (ini_get('session.use_cookies')) {
@@ -152,16 +161,5 @@ class AuthController
         }
 
         exit;
-    }
-
-    private function input($name)
-    {
-        $value = $_POST[$name] ?? '';
-
-        if (is_string($value)) {
-            return $value;
-        }
-
-        return '';
     }
 }

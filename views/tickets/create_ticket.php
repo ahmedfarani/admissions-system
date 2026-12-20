@@ -20,11 +20,7 @@ try {
     exit('Could not create the ticket.');
 }
 
-$categoryLabels = [
-        'registration' => 'Registration',
-        'documents' => 'Documents',
-        'general' => 'General Inquiry'
-];
+require __DIR__ . '/../labels.php';
 
 ?>
 
@@ -40,11 +36,11 @@ $categoryLabels = [
 <h1>New Ticket</h1>
 
 <?php if ($message !== ''): ?>
-    <p><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="notice"><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>
 
 <?php if ($error !== ''): ?>
-    <p><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>
 
 <form method="post">
@@ -73,7 +69,7 @@ $categoryLabels = [
 
     <p>
         <label for="question">Question</label><br>
-        <textarea id="question" name="question" rows="6" cols="50" required><?= htmlspecialchars($question, ENT_QUOTES, 'UTF-8') ?></textarea>
+        <textarea dir="auto" id="question" name="question" rows="6" cols="50" required><?= htmlspecialchars($question, ENT_QUOTES, 'UTF-8') ?></textarea>
     </p>
 
     <button type="submit">Create Ticket</button>

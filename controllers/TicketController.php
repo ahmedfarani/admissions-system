@@ -1,11 +1,12 @@
 <?php
 
+require_once __DIR__ . '/Controller.php';
 require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../core/Logger.php';
 require_once __DIR__ . '/../models/Ticket.php';
 require_once __DIR__ . '/../models/TicketReply.php';
 
-class TicketController
+class TicketController extends Controller
 {
     private Ticket $ticket;
     private TicketReply $ticketReply;
@@ -23,15 +24,7 @@ class TicketController
 
     public function create()
     {
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: ../../index.php');
-            exit;
-        }
-
-        if ($_SESSION['role'] !== 'student') {
-            http_response_code(403);
-            exit('Access denied.');
-        }
+        $this->requireRole('student');
 
         $subject = '';
         $category = '';
@@ -105,15 +98,7 @@ class TicketController
 
     public function studentDashboard()
     {
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: ../../index.php');
-            exit;
-        }
-
-        if ($_SESSION['role'] !== 'student') {
-            http_response_code(403);
-            exit('Access denied.');
-        }
+        $this->requireRole('student');
 
         $studentId = $_SESSION['user_id'];
 
@@ -122,15 +107,7 @@ class TicketController
 
     public function adminDashboard()
     {
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: ../../index.php');
-            exit;
-        }
-
-        if ($_SESSION['role'] !== 'admin') {
-            http_response_code(403);
-            exit('Access denied.');
-        }
+        $this->requireRole('admin');
 
         $category = $_GET['category'] ?? '';
 
@@ -234,7 +211,9 @@ class TicketController
                         exit;
                     }
 
-                    $replyError = 'This ticket no longer accepts replies.';
+                    // A concurrent request may have closed the ticket.
+                    header('Location: ticket.php?id=' . $ticketId, true, 303);
+                    exit;
                 }
 
             } else {
@@ -286,16 +265,5 @@ class TicketController
             $_SESSION['log_warning'] =
                 'Ticket closed successfully, but logging failed.';
         }
-    }
-
-    private function input($name)
-    {
-        $value = $_POST[$name] ?? '';
-
-        if (is_string($value)) {
-            return $value;
-        }
-
-        return '';
     }
 }

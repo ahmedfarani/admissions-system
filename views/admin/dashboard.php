@@ -20,17 +20,7 @@ try {
     $ticketLoadError = 'Could not load tickets.';
 }
 
-$categoryLabels = [
-        'registration' => 'Registration',
-        'documents' => 'Documents',
-        'general' => 'General Inquiry'
-];
-
-$statusLabels = [
-        'open' => 'Open',
-        'in_progress' => 'In Progress',
-        'closed' => 'Closed'
-];
+require __DIR__ . '/../labels.php';
 
 ?>
 
@@ -48,7 +38,7 @@ $statusLabels = [
 <p>Welcome, <?= htmlspecialchars($_SESSION['first_name'], ENT_QUOTES, 'UTF-8') ?>.</p>
 
 <h2>All Tickets</h2>
-<form method="get">
+<form class="filter" method="get">
     <label for="category">Filter by Category</label>
     <select name="category" id="category">
         <option value="">All Categories</option>
@@ -63,16 +53,18 @@ $statusLabels = [
 </form>
 
 <?php if ($ticketLoadError !== ''): ?>
-    <p><?= htmlspecialchars($ticketLoadError, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error" role="alert"><?= htmlspecialchars($ticketLoadError, ENT_QUOTES, 'UTF-8') ?></p>
 <?php elseif ($tickets === []): ?>
-    <p>No tickets yet.</p>
+    <p>No tickets found.</p>
 <?php else: ?>
+    <div class="table-wrap">
     <table>
         <thead>
         <tr>
             <th>Ticket ID</th>
             <th>Student</th>
             <th>Subject</th>
+            <th>Category</th>
             <th>Created at</th>
             <th>Status</th>
         </tr>
@@ -88,15 +80,22 @@ $statusLabels = [
                 </td>
                 <td><?= htmlspecialchars($studentName, ENT_QUOTES, 'UTF-8') ?></td>
                 <td><?= htmlspecialchars($ticket['subject'], ENT_QUOTES, 'UTF-8') ?></td>
+                <td><?= htmlspecialchars($categoryLabels[$ticket['category']]) ?></td>
                 <td><?= htmlspecialchars($ticket['created_at'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($statusLabels[$ticket['status']], ENT_QUOTES, 'UTF-8') ?></td>
+                <td>
+                    <span class="status <?= htmlspecialchars($ticket['status']) ?>">
+                        <?= htmlspecialchars($statusLabels[$ticket['status']]) ?>
+                    </span>
+                </td>
             </tr>
         <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 <?php endif; ?>
 
 <form method="post" action="../auth/logout.php">
+    <input type="hidden" name="form_token" value="<?= Controller::formToken() ?>">
     <button type="submit">Sign out</button>
 </form>
 </body>

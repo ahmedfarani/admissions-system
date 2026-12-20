@@ -1,9 +1,10 @@
 <?php
 
+require_once __DIR__ . '/Controller.php';
 require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../models/User.php';
 
-class UserController
+class UserController extends Controller
 {
     private User $user;
 
@@ -15,15 +16,7 @@ class UserController
 
     public function profile()
     {
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: ../../index.php');
-            exit;
-        }
-
-        if ($_SESSION['role'] !== 'student') {
-            http_response_code(403);
-            exit('Access denied.');
-        }
+        $this->requireRole('student');
 
         $id = $_SESSION['user_id'];
         $user = $this->user->findById($id);
@@ -94,16 +87,5 @@ class UserController
             'error' => $error,
             'saved' => $saved
         ];
-    }
-
-    private function input($name)
-    {
-        $value = $_POST[$name] ?? '';
-
-        if (is_string($value)) {
-            return $value;
-        }
-
-        return '';
     }
 }

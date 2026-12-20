@@ -26,17 +26,7 @@ $dashboard = $isAdmin
         ? '../admin/dashboard.php'
         : '../student/dashboard.php';
 
-$categoryLabels = [
-        'registration' => 'Registration',
-        'documents' => 'Documents',
-        'general' => 'General Inquiry',
-];
-
-$statusLabels = [
-        'open' => 'Open',
-        'in_progress' => 'In Progress',
-        'closed' => 'Closed',
-];
+require __DIR__ . '/../labels.php';
 ?>
 <!doctype html>
 <html lang="en" dir="ltr">
@@ -65,15 +55,16 @@ $statusLabels = [
 </dl>
 
 <h2>Original Question</h2>
-<p><?= nl2br(htmlspecialchars($ticket['question'], ENT_QUOTES, 'UTF-8')) ?></p>
+<p dir="auto"><?= nl2br(htmlspecialchars($ticket['question'], ENT_QUOTES, 'UTF-8')) ?></p>
 
 <h2>Replies</h2>
 
 <?php if ($replies === []): ?>
     <p>No replies yet.</p>
+<?php else: ?>
     <?php foreach ($replies as $reply): ?>
 
-        <article>
+        <article class="<?= $reply['role'] === 'admin' ? 'admissions' : 'student' ?>">
             <p>
                 <strong>
                     <?= htmlspecialchars($reply['first_name'] . ' ' . $reply['last_name']) ?>
@@ -84,7 +75,7 @@ $statusLabels = [
                 · <?= htmlspecialchars($reply['created_at'] ?? '') ?>
             </p>
 
-            <p>
+            <p dir="auto">
                 <?= nl2br(htmlspecialchars($reply['message'])) ?>
             </p>
         </article>
@@ -93,11 +84,11 @@ $statusLabels = [
 <?php endif; ?>
 
 <?php if ($replyError !== ''): ?>
-    <p><?= htmlspecialchars($replyError, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error" role="alert"><?= htmlspecialchars($replyError, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>
 
 <?php if ($ticket['status'] === 'closed'): ?>
-    <p>This ticket is closed.</p>
+    <p class="notice">This ticket is closed.</p>
 <?php else: ?>
     <h2>Add Reply</h2>
 
@@ -107,7 +98,7 @@ $statusLabels = [
 
         <p>
             <label for="message">Your reply</label><br>
-            <textarea id="message" name="message" rows="5" maxlength="2000"
+            <textarea dir="auto" id="message" name="message" rows="5" maxlength="2000"
                       required><?= htmlspecialchars($replyMessage, ENT_QUOTES, 'UTF-8') ?></textarea>
         </p>
 
@@ -126,13 +117,12 @@ $statusLabels = [
 <?php endif; ?>
 
 <?php if ($closeLogWarning !== ''): ?>
-    <p><?= htmlspecialchars($closeLogWarning, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error" role="alert"><?= htmlspecialchars($closeLogWarning, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>
 
 <?php if ($isAdmin && $ticket['status'] !== 'closed'): ?>
 
-    <form method="post">
-
+    <form class="close-form" method="post">
         <input type="hidden" name="reply_token"
                value="<?= htmlspecialchars($_SESSION['reply_token']) ?>">
 

@@ -16,17 +16,7 @@ try {
     $ticketLoadError = 'Could not load your tickets.';
 }
 
-$categoryLabels = [
-        'registration' => 'Registration',
-        'documents' => 'Documents',
-        'general' => 'General Inquiry'
-];
-
-$statusLabels = [
-        'open' => 'Open',
-        'in_progress' => 'In Progress',
-        'closed' => 'Closed'
-];
+require __DIR__ . '/../labels.php';
 
 ?>
 
@@ -42,15 +32,16 @@ $statusLabels = [
 <h1>Student Dashboard</h1>
 
 <p>Welcome, <?= htmlspecialchars($_SESSION['first_name'], ENT_QUOTES, 'UTF-8') ?>.</p>
-<a href="../tickets/create_ticket.php">New Ticket</a>
-<a href="profile.php">My Profile</a>
+<a class="button" href="../tickets/create_ticket.php">New Ticket</a>
+<a class="profile" href="profile.php">My Profile</a>
 <h2>My Tickets</h2>
 
 <?php if ($ticketLoadError !== ''): ?>
-    <p><?= htmlspecialchars($ticketLoadError, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error" role="alert"><?= htmlspecialchars($ticketLoadError, ENT_QUOTES, 'UTF-8') ?></p>
 <?php elseif ($tickets === []): ?>
     <p>You have no tickets yet.</p>
 <?php else: ?>
+    <div class="table-wrap">
     <table>
         <thead>
         <tr>
@@ -71,15 +62,21 @@ $statusLabels = [
                 </td>
                 <td><?= htmlspecialchars($ticket['subject'], ENT_QUOTES, 'UTF-8') ?></td>
                 <td><?= htmlspecialchars($categoryLabels[$ticket['category']], ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($statusLabels[$ticket['status']], ENT_QUOTES, 'UTF-8') ?></td>
+                <td>
+                    <span class="status <?= htmlspecialchars($ticket['status']) ?>">
+                        <?= htmlspecialchars($statusLabels[$ticket['status']]) ?>
+                    </span>
+                </td>
                 <td><?= htmlspecialchars($ticket['created_at'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 <?php endif; ?>
 
 <form method="post" action="../auth/logout.php">
+    <input type="hidden" name="form_token" value="<?= Controller::formToken() ?>">
     <button type="submit">Sign out</button>
 </form>
 </body>

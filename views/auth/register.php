@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 require_once __DIR__ . '/../../controllers/AuthController.php';
 
 try {
@@ -28,17 +30,18 @@ try {
     <link rel="stylesheet" href="../../assets/css/style.css">
     <title>Student Registration</title>
 </head>
-<body>
+<body class="auth">
 <h1>Student Registration</h1>
 
 <?php if ($registered): ?>
-    <p>Your account was created successfully.</p>
+    <p class="notice">Your account was created successfully.</p>
 <?php else: ?>
     <?php if ($error !== ''): ?>
-        <p><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
     <?php endif; ?>
 
     <form method="post">
+        <input type="hidden" name="form_token" value="<?= Controller::formToken() ?>">
         <p>
             <label for="first_name">First name</label>
             <input type="text" id="first_name" name="first_name" maxlength="50"

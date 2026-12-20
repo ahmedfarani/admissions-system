@@ -85,7 +85,7 @@ class Ticket
         return $tickets;
     }
 
-    public function getById($ticketId, $userId, $role)
+    public function getById($ticketId, $userId, $role, $lock = false)
     {
         $sql = "SELECT id, subject, category, question, status, created_at
             FROM tickets
@@ -93,6 +93,10 @@ class Ticket
 
         if ($role !== 'admin') {
             $sql .= " AND student_id = ?";
+        }
+
+        if ($lock) {
+            $sql .= " FOR UPDATE";
         }
 
         $stmt = $this->conn->prepare($sql);

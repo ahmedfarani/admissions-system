@@ -74,8 +74,10 @@ class TicketController extends Controller
 
                 try {
                     $this->logger->logOpened($ticketId, $studentId);
+
                 } catch (RuntimeException $e) {
                     error_log($e->getMessage());
+
                     $message = "Ticket #$ticketId was created, but logging failed.";
                 }
 
@@ -123,6 +125,21 @@ class TicketController extends Controller
         ];
     }
 
+    private function newReplyToken(int $ticketId): string
+    {
+        $_SESSION['reply_tokens'] ??= [];
+
+        if (count($_SESSION['reply_tokens']) >= 50) {
+            array_shift($_SESSION['reply_tokens']);
+        }
+
+        $token = bin2hex(random_bytes(32));
+
+        $_SESSION['reply_tokens'][$token] = $ticketId;
+
+        return $token;
+    }
+
     public function show()
     {
         if (!isset($_SESSION['user_id'])) {
@@ -154,18 +171,15 @@ class TicketController extends Controller
 
         $replyError = '';
         $replyMessage = '';
-
-        if (!isset($_SESSION['reply_token'])) {
-            $_SESSION['reply_token'] = bin2hex(random_bytes(32));
-        }
+        $token = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $token = $this->input('reply_token');
 
-            if (!hash_equals($_SESSION['reply_token'], $token)) {
+            if (($_SESSION['reply_tokens'][$token] ?? null) !== $ticketId) {
                 http_response_code(403);
-                exit('Invalid form token.');
+                exit('Invalid or expired form. Reopen the ticket and check its replies.');
             }
 
             $action = $this->input('action');
@@ -175,7 +189,7 @@ class TicketController extends Controller
                 $replyError = 'This ticket is already closed.';
 
             } elseif ($action === 'close') {
-                $this->closeTicket($ticketId, $userId, $role);
+                $this->closeTicket($ticketId, $userId, $role, $token);
 
             } elseif ($action === 'reply' || $action === 'reply_close') {
 
@@ -202,16 +216,13 @@ class TicketController extends Controller
                     );
 
                     if ($saved) {
+                        unset($_SESSION['reply_tokens'][$token]);
 
                         if ($close) {
                             $this->logClosure($ticketId, $userId);
                         }
-
-                        header('Location: ticket.php?id=' . $ticketId, true, 303);
-                        exit;
                     }
 
-                    // A concurrent request may have closed the ticket.
                     header('Location: ticket.php?id=' . $ticketId, true, 303);
                     exit;
                 }
@@ -219,6 +230,10 @@ class TicketController extends Controller
             } else {
                 $replyError = 'Invalid action.';
             }
+        }
+
+        if ($token === '' && $ticket['status'] !== 'closed') {
+            $token = $this->newReplyToken($ticketId);
         }
 
         $replies = $this->ticketReply->getByTicketId($ticketId);
@@ -230,6 +245,7 @@ class TicketController extends Controller
             'ticket' => $ticket,
             'ticketId' => $ticketId,
             'replies' => $replies,
+            'replyToken' => $token,
             'replyError' => $replyError,
             'replyMessage' => $replyMessage,
             'isAdmin' => $role === 'admin',
@@ -237,7 +253,7 @@ class TicketController extends Controller
         ];
     }
 
-    private function closeTicket($ticketId, $userId, $role)
+    private function closeTicket($ticketId, $userId, $role, $token)
     {
         if ($role !== 'admin') {
             http_response_code(403);
@@ -247,6 +263,8 @@ class TicketController extends Controller
         $closed = $this->ticket->close($ticketId);
 
         if ($closed) {
+            unset($_SESSION['reply_tokens'][$token]);
+
             $this->logClosure($ticketId, $userId);
         }
 

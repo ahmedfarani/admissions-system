@@ -19,13 +19,32 @@ h1, h2 {
     line-height: 1.3;
 }
 
-h1 { font-size: 28px; }
-h2 { font-size: 21px; margin-top: 25px; }
+h1 {
+    font-size: 28px;
+}
 
-a { color: #1d4ed8; text-underline-offset: 3px; }
-a:hover { color: #1e3a5f; }
-.profile { margin-left: 16px; }
-:focus-visible { outline: 3px solid #6498ed; outline-offset: 3px; }
+h2 {
+    font-size: 21px;
+    margin-top: 25px;
+}
+
+a {
+    color: #1d4ed8;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: #1e3a5f;
+}
+
+.profile {
+    margin-left: 16px;
+}
+
+:focus-visible {
+    outline: 3px solid #6498ed;
+    outline-offset: 3px;
+}
 
 /* Forms */
 form, dl, article {
@@ -36,10 +55,23 @@ form, dl, article {
     border-radius: 8px;
 }
 
-form { max-width: 520px; }
-form p:first-of-type { margin-top: 0; }
-label, dt { display: block; font-weight: bold; margin-bottom: 5px; }
-label + br { display: none; }
+form {
+    max-width: 520px;
+}
+
+form p:first-of-type {
+    margin-top: 0;
+}
+
+label, dt {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+label + br {
+    display: none;
+}
 
 input:not([type="hidden"]), select, textarea {
     width: 100%;
@@ -51,7 +83,10 @@ input:not([type="hidden"]), select, textarea {
     color: inherit;
 }
 
-textarea { resize: vertical; display: block; }
+textarea {
+    resize: vertical;
+    display: block;
+}
 
 button, .button {
     display: inline-block;
@@ -65,19 +100,56 @@ button, .button {
     text-decoration: none;
 }
 
-button:hover, .button:hover { background: #1d4ed8; color: white; }
-button[value="reply_close"] { background: #1e3a5f; }
-form[action$="logout.php"], .close-form { padding: 0; border: none; background: none; }
-form[action$="logout.php"] button, .close-form button { background: #be3040; }
-form[action$="logout.php"] button:hover, .close-form button:hover { background: #982437; }
+button:hover, .button:hover {
+    background: #1d4ed8;
+    color: white;
+}
 
-.auth { max-width: 490px; margin: 8vh auto; }
-.auth h1, .auth h2, .auth > p { text-align: center; }
-.auth button { width: 100%; }
+button[value="reply_close"] {
+    background: #1e3a5f;
+}
 
-.notice, .error { padding: 12px; border-radius: 5px; }
-.notice { color: #176140; background: #e0f4e9; }
-.error { color: #942239; background: #fee8ed; }
+form[action$="logout.php"], .close-form {
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+form[action$="logout.php"] button, .close-form button {
+    background: #be3040;
+}
+
+form[action$="logout.php"] button:hover, .close-form button:hover {
+    background: #982437;
+}
+
+.auth {
+    max-width: 490px;
+    margin: 8vh auto;
+}
+
+.auth h1, .auth h2, .auth > p {
+    text-align: center;
+}
+
+.auth button {
+    width: 100%;
+}
+
+.notice, .error {
+    padding: 12px;
+    border-radius: 5px;
+}
+
+.notice {
+    color: #176140;
+    background: #e0f4e9;
+}
+
+.error {
+    color: #942239;
+    background: #fee8ed;
+}
 
 /* Dashboards */
 .filter {
@@ -89,9 +161,18 @@ form[action$="logout.php"] button:hover, .close-form button:hover { background: 
     padding: 14px;
 }
 
-.filter label { margin: 0; }
-.filter select { width: auto; max-width: 100%; }
-.table-wrap { overflow-x: auto; }
+.filter label {
+    margin: 0;
+}
+
+.filter select {
+    width: auto;
+    max-width: 100%;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
 
 table {
     width: 100%;
@@ -101,32 +182,113 @@ table {
     overflow-wrap: normal;
 }
 
-th, td { padding: 14px; border: 1px solid #d6dce5; text-align: left; }
-th { background: #1e3a5f; color: white; white-space: nowrap; }
-td { max-width: 320px; overflow-wrap: break-word; }
-td:last-child { white-space: nowrap; }
-tbody tr:nth-child(even) { background: #f8f9fa; }
-tbody tr:hover { background: #eef3ff; }
+th, td {
+    padding: 14px;
+    border: 1px solid #d6dce5;
+    text-align: left;
+}
 
-.status { display: inline-block; padding: 2px 9px; border-radius: 5px; white-space: nowrap; }
-.open { background: #e4edff; color: #1946a2; }
-.in_progress { background: #fff1cd; color: #814509; }
-.closed { background: #def3e7; color: #145d3d; }
+th {
+    background: #1e3a5f;
+    color: white;
+    white-space: nowrap;
+}
+
+td {
+    max-width: 320px;
+    overflow-wrap: break-word;
+}
+
+td:last-child {
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+tbody tr:hover {
+    background: #eef3ff;
+}
+
+.status {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.open {
+    background: #e4edff;
+    color: #1946a2;
+}
+
+.in_progress {
+    background: #fff1cd;
+    color: #814509;
+}
+
+.closed {
+    background: #def3e7;
+    color: #145d3d;
+}
 
 /* Ticket conversation */
-dl { display: flex; flex-wrap: wrap; gap: 8px; }
-dt { color: #1e3a5f; margin: 0; }
-dd { margin: 0 24px 0 0; }
-article { padding: 14px 20px; border-left: 4px solid #8191a4; }
-article.admissions { border-left-color: #2563eb; }
-article p { margin: 5px 0; }
+dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+dt {
+    color: #1e3a5f;
+    margin: 0;
+}
+
+dd {
+    margin: 0 24px 0 0;
+}
+
+article {
+    padding: 14px 20px;
+    border-left: 4px solid #8191a4;
+}
+
+article.admissions {
+    border-left-color: #2563eb;
+}
+
+article p {
+    margin: 5px 0;
+}
 
 @media (max-width: 768px) {
-    body, .auth { margin: 22px auto; padding: 0 15px; }
-    form, dl, article { padding: 16px; }
-    th, td { padding: 10px; }
-    dl { display: block; }
-    dd { margin-bottom: 10px; }
-    .filter select { width: 100%; }
-    button + button { margin-top: 10px; }
+    body, .auth {
+        margin: 22px auto;
+        padding: 0 15px;
+    }
+
+    form, dl, article {
+        padding: 16px;
+    }
+
+    th, td {
+        padding: 10px;
+    }
+
+    dl {
+        display: block;
+    }
+
+    dd {
+        margin-bottom: 10px;
+    }
+
+    .filter select {
+        width: 100%;
+    }
+
+    button + button {
+        margin-top: 10px;
+    }
 }

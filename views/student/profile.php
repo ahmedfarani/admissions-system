@@ -38,32 +38,32 @@ try {
 <?php endif; ?>
 
 <?php if ($error !== ''): ?>
-    <p class="error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error" role="alert"><?= htmlspecialchars($error) ?></p>
 <?php endif; ?>
 
 <form method="post">
     <input type="hidden" name="profile_token"
-           value="<?= htmlspecialchars($_SESSION['profile_token'], ENT_QUOTES, 'UTF-8') ?>">
+           value="<?= htmlspecialchars($_SESSION['profile_token']) ?>">
 
     <p>
         <label for="first_name">First name</label>
         <input type="text" id="first_name" name="first_name" maxlength="50"
                autocomplete="given-name" required
-               value="<?= htmlspecialchars($firstName, ENT_QUOTES, 'UTF-8') ?>">
+               value="<?= htmlspecialchars($firstName) ?>">
     </p>
 
     <p>
         <label for="last_name">Last name</label>
         <input type="text" id="last_name" name="last_name" maxlength="50"
                autocomplete="family-name" required
-               value="<?= htmlspecialchars($lastName, ENT_QUOTES, 'UTF-8') ?>">
+               value="<?= htmlspecialchars($lastName) ?>">
     </p>
 
     <p>
         <label for="email">Email address</label>
         <input type="email" id="email" name="email" maxlength="100"
                autocomplete="email" required
-               value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>">
+               value="<?= htmlspecialchars($email) ?>">
     </p>
 
     <button type="submit">Save Changes</button>

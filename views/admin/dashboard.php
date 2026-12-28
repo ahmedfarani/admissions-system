@@ -35,7 +35,7 @@ require __DIR__ . '/../labels.php';
 <body>
 <h1>Admissions Dashboard</h1>
 
-<p>Welcome, <?= htmlspecialchars($_SESSION['first_name'], ENT_QUOTES, 'UTF-8') ?>.</p>
+<p>Welcome, <?= htmlspecialchars($_SESSION['first_name']) ?>.</p>
 
 <h2>All Tickets</h2>
 <form class="filter" method="get">
@@ -53,7 +53,7 @@ require __DIR__ . '/../labels.php';
 </form>
 
 <?php if ($ticketLoadError !== ''): ?>
-    <p class="error" role="alert"><?= htmlspecialchars($ticketLoadError, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error" role="alert"><?= htmlspecialchars($ticketLoadError) ?></p>
 <?php elseif ($tickets === []): ?>
     <p>No tickets found.</p>
 <?php else: ?>
@@ -78,10 +78,10 @@ require __DIR__ . '/../labels.php';
                         #<?= (int)$ticket['id'] ?>
                     </a>
                 </td>
-                <td><?= htmlspecialchars($studentName, ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($ticket['subject'], ENT_QUOTES, 'UTF-8') ?></td>
+                <td><?= htmlspecialchars($studentName) ?></td>
+                <td><?= htmlspecialchars($ticket['subject']) ?></td>
                 <td><?= htmlspecialchars($categoryLabels[$ticket['category']]) ?></td>
-                <td><?= htmlspecialchars($ticket['created_at'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
+                <td><?= htmlspecialchars($ticket['created_at'] ?? '') ?></td>
                 <td>
                     <span class="status <?= htmlspecialchars($ticket['status']) ?>">
                         <?= htmlspecialchars($statusLabels[$ticket['status']]) ?>

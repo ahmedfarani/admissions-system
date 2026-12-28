@@ -32,7 +32,7 @@ try {
 <h2>Sign in</h2>
 
 <?php if ($error !== ''): ?>
-<p class="error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+<p class="error" role="alert"><?= htmlspecialchars($error) ?></p>
 <?php endif; ?>
 
 <form method="post">
@@ -41,7 +41,7 @@ try {
         <label for="email">Email address</label>
         <input type="email" id="email" name="email" maxlength="100"
                autocomplete="username" required
-               value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>">
+               value="<?= htmlspecialchars($email) ?>">
     </p>
 
     <p>

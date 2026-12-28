@@ -36,21 +36,21 @@ require __DIR__ . '/../labels.php';
 <h1>New Ticket</h1>
 
 <?php if ($message !== ''): ?>
-    <p class="notice"><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="notice"><?= htmlspecialchars($message) ?></p>
 <?php endif; ?>
 
 <?php if ($error !== ''): ?>
-    <p class="error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="error" role="alert"><?= htmlspecialchars($error) ?></p>
 <?php endif; ?>
 
 <form method="post">
     <input type="hidden" name="token"
-           value="<?= htmlspecialchars($_SESSION['create_ticket_token'], ENT_QUOTES, 'UTF-8') ?>">
+           value="<?= htmlspecialchars($_SESSION['create_ticket_token']) ?>">
 
     <p>
         <label for="subject">Subject</label>
         <input type="text" id="subject" name="subject" maxlength="150" required
-               value="<?= htmlspecialchars($subject, ENT_QUOTES, 'UTF-8') ?>">
+               value="<?= htmlspecialchars($subject) ?>">
     </p>
 
     <p>
@@ -59,9 +59,9 @@ require __DIR__ . '/../labels.php';
             <option value="">Select a category</option>
 
             <?php foreach (Ticket::CATEGORIES as $value): ?>
-                <option value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>"
+                <option value="<?= htmlspecialchars($value) ?>"
                     <?= $category === $value ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($categoryLabels[$value], ENT_QUOTES, 'UTF-8') ?>
+                    <?= htmlspecialchars($categoryLabels[$value]) ?>
                 </option>
             <?php endforeach; ?>
         </select>
@@ -69,7 +69,7 @@ require __DIR__ . '/../labels.php';
 
     <p>
         <label for="question">Question</label><br>
-        <textarea dir="auto" id="question" name="question" rows="6" cols="50" required><?= htmlspecialchars($question, ENT_QUOTES, 'UTF-8') ?></textarea>
+        <textarea dir="auto" id="question" name="question" rows="6" cols="50" required><?= htmlspecialchars($question) ?></textarea>
     </p>
 
     <button type="submit">Create Ticket</button>

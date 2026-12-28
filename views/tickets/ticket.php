@@ -47,7 +47,7 @@ require __DIR__ . '/../labels.php';
 
 <h1>
     Ticket #<?= $ticketId ?>:
-    <?= htmlspecialchars($ticket['subject'], ENT_QUOTES, 'UTF-8') ?>
+    <?= htmlspecialchars($ticket['subject']) ?>
 </h1>
 
 <dl>
@@ -63,14 +63,14 @@ require __DIR__ . '/../labels.php';
 
     <dt>Created at</dt>
     <dd>
-        <?= htmlspecialchars($ticket['created_at'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+        <?= htmlspecialchars($ticket['created_at'] ?? '') ?>
     </dd>
 </dl>
 
 <h2>Original Question</h2>
 
 <p dir="auto">
-    <?= nl2br(htmlspecialchars($ticket['question'], ENT_QUOTES, 'UTF-8')) ?>
+    <?= nl2br(htmlspecialchars($ticket['question'])) ?>
 </p>
 
 <h2>Replies</h2>
@@ -108,7 +108,7 @@ require __DIR__ . '/../labels.php';
 <?php if ($replyError !== ''): ?>
 
     <p class="error" role="alert">
-        <?= htmlspecialchars($replyError, ENT_QUOTES, 'UTF-8') ?>
+        <?= htmlspecialchars($replyError) ?>
     </p>
 
 <?php endif; ?>
@@ -125,7 +125,7 @@ require __DIR__ . '/../labels.php';
 
         <input type="hidden"
                name="reply_token"
-               value="<?= htmlspecialchars($replyToken, ENT_QUOTES, 'UTF-8') ?>">
+               value="<?= htmlspecialchars($replyToken) ?>">
 
         <p>
             <label for="message">Your reply</label><br>
@@ -135,7 +135,7 @@ require __DIR__ . '/../labels.php';
                       name="message"
                       rows="5"
                       maxlength="2000"
-                      required><?= htmlspecialchars($replyMessage, ENT_QUOTES, 'UTF-8') ?></textarea>
+                      required><?= htmlspecialchars($replyMessage) ?></textarea>
         </p>
 
         <button type="submit" name="action" value="reply">
@@ -157,7 +157,7 @@ require __DIR__ . '/../labels.php';
 <?php if ($closeLogWarning !== ''): ?>
 
     <p class="error" role="alert">
-        <?= htmlspecialchars($closeLogWarning, ENT_QUOTES, 'UTF-8') ?>
+        <?= htmlspecialchars($closeLogWarning) ?>
     </p>
 
 <?php endif; ?>
@@ -168,7 +168,7 @@ require __DIR__ . '/../labels.php';
 
         <input type="hidden"
                name="reply_token"
-               value="<?= htmlspecialchars($replyToken, ENT_QUOTES, 'UTF-8') ?>">
+               value="<?= htmlspecialchars($replyToken) ?>">
 
         <button type="submit" name="action" value="close">
             Close Ticket
